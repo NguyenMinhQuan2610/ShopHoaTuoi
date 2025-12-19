@@ -1,0 +1,81 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Layout.master.cs" Inherits="ShopHoaTuoi.Layout" %>
+
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <title>Shop Hoa Tươi</title>
+    <style>
+        body { margin: 0; font-family: Arial, sans-serif; }
+        .navbar {
+            background-color: #222; 
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            height: 50px;
+        }
+        .navbar a {
+            color: #9d9d9d; 
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .navbar a:hover { color: white; }
+
+        /* Class này sẽ được script thêm vào tự động */
+        .navbar a.active {
+            background-color: #000 !important;
+            color: white !important;
+            font-weight: bold;
+        }
+
+        .navbar .brand {
+            color: #9d9d9d;
+            font-size: 18px;
+            padding-right: 30px;
+        }
+        .right-menu { margin-left: auto; display: flex; }
+        .content { padding: 20px; }
+    </style>
+    <asp:ContentPlaceHolder ID="head" runat="server"></asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="navbar">
+            <a href="Default.aspx" class="brand">Shop Hoa Tươi</a>
+            <a href="XemHoa.aspx" class="nav-link">Xem hoa</a>
+            <a href="TraCuu.aspx" class="nav-link">Tra cứu</a>
+            <a href="ThemHoa.aspx" class="nav-link">Thêm hoa</a>
+            
+            <div class="right-menu">
+                <a href="SignUp.aspx" class="nav-link">Sign Up</a>
+                <a href="Login.aspx" class="nav-link">Login</a>
+            </div>
+        </div>
+
+        <div class="content">
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+    </form>
+
+    <script type="text/javascript">
+        var path = window.location.pathname;
+        var page = path.split("/").pop();
+
+        if (page === "") {
+            page = "Default.aspx";
+        }
+
+        var navLinks = document.querySelectorAll('.nav-link');
+
+        navLinks.forEach(function (link) {
+            if (link.getAttribute('href') === page) {
+                link.classList.add('active');
+            } else {
+                link.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
