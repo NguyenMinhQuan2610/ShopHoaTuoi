@@ -50,13 +50,15 @@ namespace ShopHoaTuoi
 
                 using (SqlConnection conn = new SqlConnection(strConn))
                 {
-                    string sql = "INSERT INTO Hoa(TenHoa, Gia, Hinh, MaLoai, NgayCapNhat) VALUES(@ten, @gia, @hinh, @maloai, @ngay)";
+                    string sql = "INSERT INTO Hoa(TenHoa, Gia, Hinh, MaLoai, NgayDang, SoLuotXem) " +
+                                 "VALUES(@ten, @gia, @hinh, @maloai, @ngaydang, 0)";
+
                     SqlCommand cmd = new SqlCommand(sql, conn);
                     cmd.Parameters.AddWithValue("@ten", txtTenHoa.Text);
                     cmd.Parameters.AddWithValue("@gia", txtGia.Text);
                     cmd.Parameters.AddWithValue("@hinh", tenFile);
                     cmd.Parameters.AddWithValue("@maloai", ddlLoai.SelectedValue);
-                    cmd.Parameters.AddWithValue("@ngay", txtNgayCapNhat.Text);
+                    cmd.Parameters.AddWithValue("@ngaydang", txtNgayCapNhat.Text);
 
                     conn.Open();
                     int kq = cmd.ExecuteNonQuery();

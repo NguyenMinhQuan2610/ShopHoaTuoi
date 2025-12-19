@@ -22,7 +22,6 @@
         }
         .navbar a:hover { color: white; }
 
-        /* Class này sẽ được script thêm vào tự động */
         .navbar a.active {
             background-color: #000 !important;
             color: white !important;
